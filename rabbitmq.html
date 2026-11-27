@@ -1,0 +1,381 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Always force latest IE rendering engine or request Chrome Frame -->
+	<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="57x57" href="img/favicon/image-57-57.png">
+	<link rel="apple-touch-icon" sizes="60x60" href="img/favicon/image-60-60.png">
+	<link rel="apple-touch-icon" sizes="72x72" href="img/favicon/image-72-72.png">
+	<link rel="apple-touch-icon" sizes="76x76" href="img/favicon/image-76-76.png">
+	<link rel="apple-touch-icon" sizes="114x114" href="img/favicon/image-114-114.png">
+	<link rel="apple-touch-icon" sizes="120x120" href="img/favicon/image-120-120.png">
+	<link rel="apple-touch-icon" sizes="144x144" href="img/favicon/image-144-144.png">
+	<link rel="apple-touch-icon" sizes="152x152" href="img/favicon/image-152-152.png">
+	<link rel="apple-touch-icon" sizes="180x180" href="img/favicon/image-180-180.png">
+	<link rel="icon" type="image/png" sizes="192x192"  href="img/favicon/image-192-192.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="img/favicon/image-32-32.png">
+	<link rel="icon" type="image/png" sizes="96x96" href="img/favicon/image-96-96.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="img/favicon/image-16-16.png">
+
+	<title>RabbitMQ Pro - Mesour Plugins</title>
+	<meta name="description" content="A simple HTML/CSS DocumentationTemplate">
+	<meta name="author" content="Carlos Yllobre">
+
+	<link rel="stylesheet" href="css/style.css?9">
+	<link href="fonts/style.css" rel="stylesheet">
+	<link href="css/font-awesome.min.css" rel="stylesheet">
+
+	<script src="https://cdn.usefathom.com/script.js" data-site="DXHASJLR" defer></script>
+</head>
+
+<body>
+
+<div class="navbar clear nav-top">
+	<div class="row content">
+		<a href="/">
+			<img class="logo" src="logo.svg">
+			<span class="brand">Mesour Plugins</span>
+		</a>
+		<a class="right" href="/"><img src="img/Neon.svg" class="file-icon" alt="">&nbsp;NEON</a>
+		<a class="right" href="latte.html"><img src="img/Latte.svg" class="file-icon" alt="">&nbsp;Latte</a>
+		<a class="right" href="rabbitmq.html"><img src="img/RabbitMQ.svg" class="file-icon" alt="">&nbsp;RabbitMQ</a>
+		<a class="right" href="eula.html"><i class="fa fa-paperclip"></i>&nbsp;EULA</a>
+	</div>
+</div>
+
+<div class="container clear">
+	<div class="row wrapper">
+
+		<div class="sidepanel">
+
+			<a class="title" href="#gettingstarted">Getting Started</a>
+
+			<a class="section" href="#links">Useful links</a>
+
+			<a class="section" href="#requirements">Requirements</a>
+
+			<a class="section" href="#installing">Installing the plugin</a>
+
+			<a class="section" href="#connecting">Connecting to a broker</a>
+
+			<div class="divider left"></div>
+
+			<a class="title" href="#features">Features</a>
+
+			<a class="section" href="#queues">Queues and messages</a>
+
+			<a class="section" href="#topology">Topology and dashboard</a>
+
+			<a class="section" href="#rabbit-files">.rabbit request files</a>
+
+			<a class="section" href="#syntax">Request syntax</a>
+
+			<a class="section" href="#settings">Settings</a>
+
+			<div class="divider left"></div>
+
+			<a class="section" href="#compatibility">Compatibility</a>
+
+			<a class="section" href="#bugreports">Bug Reports</a>
+
+			<div class="space double"></div>
+
+		</div>
+
+		<div class="right-col">
+			<h1>IntelliJ RabbitMQ Pro</h1>
+
+			<div class="divider" style="width:24%; margin:30px 0;"></div>
+
+			<h2 id="gettingstarted">Getting Started</h2>
+
+			<p>
+				RabbitMQ management right inside the IDE &ndash; like the Database tool window, but for
+				<a href="https://www.rabbitmq.com" target="_blank">RabbitMQ</a>. Browse queues and exchanges, publish and read messages,
+				watch live charts and keep test messages next to your code in <code class="inline">.rabbit</code> request files.
+			</p>
+
+			<img src="img/rabbitmq-request-file.png" alt="RabbitMQ tool window and a .rabbit request file" class="image">
+
+			<div class="doublespace" id="links"></div>
+
+			<h3>Useful links</h3>
+
+			<ul>
+				<li>JetBrains <a href="https://plugins.jetbrains.com/search?search=RabbitMQ%20Pro" target="_blank">plugin page</a></li>
+				<li><a href="eula.html">End-user License Agreement</a></li>
+			</ul>
+
+			<div class="doublespace" id="requirements"></div>
+
+			<h3>Requirements</h3>
+
+			<ul>
+				<li>The broker must have the <code class="inline">rabbitmq_management</code> plugin enabled (Docker image <code class="inline">rabbitmq:*-management</code>).</li>
+				<li>The management HTTP API (default port <code class="inline">15672</code>) is used for browsing, statistics and administration.</li>
+				<li>AMQP 0-9-1 (default port <code class="inline">5672</code>) is used for publishing, getting and consuming messages.</li>
+			</ul>
+
+			<div class="doublespace" id="installing"></div>
+
+			<h3>Installing the Plugin</h3>
+
+			<p>
+				Open Settings, select Plugins and switch to the Marketplace tab. Enter "RabbitMQ Pro" into the search field,
+				select RabbitMQ Pro from the list and click Install. No restart of the project is needed; the
+				<b>RabbitMQ</b> tool window appears on the right side of the IDE.
+			</p>
+
+			<div class="doublespace" id="connecting"></div>
+
+			<h3>Connecting to a broker</h3>
+
+			<ul>
+				<li>Click <b>+</b> in the RabbitMQ tool window and fill in host, ports, virtual host and credentials. <b>Test Connection</b> checks both the management API and AMQP.</li>
+				<li>A connection is stored either in the IDE (visible in every project) or in the project. Passwords are kept in the IDE Password Safe, never in project files.</li>
+				<li>
+					If the project root contains <code class="inline">docker-compose.yml</code> (or <code class="inline">compose.yaml</code>) with a RabbitMQ service,
+					the plugin offers it as a connection &ndash; ports, user, password and virtual host are read from the file, including values from <code class="inline">.env</code>.
+				</li>
+				<li>Double-click a connection to connect. Any number of connections can be open at the same time.</li>
+			</ul>
+
+			<div class="divider" style="width:24%; margin:30px 0;"></div>
+
+			<div class="doublespace" id="features"></div>
+
+			<h2>Features</h2>
+
+			<ul>
+				<li>Tool window with any number of broker connections (global or per project)</li>
+				<li>Automatic detection of RabbitMQ services in <code class="inline">docker-compose.yml</code></li>
+				<li>Queues, exchanges and bindings: browse, create, delete, purge</li>
+				<li>Publish messages, get messages with or without acknowledgement, live consume</li>
+				<li>Live charts of queue depth and message rates, topology diagram</li>
+				<li>Broker administration: virtual hosts, users, permissions, policies, connections, channels</li>
+				<li><code class="inline">.rabbit</code> request files (like <code class="inline">.http</code> files) to publish test messages and declare topology from the editor</li>
+				<li>Nothing blocks the IDE: all communication with the broker runs in the background and the numbers refresh automatically</li>
+			</ul>
+
+			<div class="doublespace" id="queues"></div>
+
+			<h3>Queues and messages</h3>
+
+			<p>
+				Double-click a queue to open it in an editor tab. The <b>Overview</b> tab shows live charts of queued messages
+				and message rates, recorded from the moment you connect.
+			</p>
+
+			<img src="img/rabbitmq-queue-charts.png" alt="Queue overview with live charts" class="image">
+
+			<p>The <b>Messages</b> tab reads messages in three ways:</p>
+
+			<ul>
+				<li><b>Peek</b> &ndash; messages are returned to the queue, nothing is lost.</li>
+				<li><b>Get and ack</b> &ndash; messages are removed from the queue.</li>
+				<li><b>Get and hold</b> or <b>Start consuming</b> &ndash; messages stay unacknowledged and you decide about each one: <b>Ack</b>, <b>Requeue</b> or <b>Reject</b> (dropped or dead-lettered).</li>
+			</ul>
+
+			<p>
+				JSON and XML payloads are highlighted and can be pretty-printed. Messages still held when the tab is closed
+				go back to the queue. The <b>Publish</b> tab sends a message with properties and headers to the queue or to any exchange,
+				and <b>Copy as .rabbit</b> turns the form into a request for a <code class="inline">.rabbit</code> file.
+			</p>
+
+			<img src="img/rabbitmq-messages.png" alt="Consuming messages with manual acknowledgement" class="image">
+
+			<div class="doublespace" id="topology"></div>
+
+			<h3>Topology and dashboard</h3>
+
+			<p>
+				Double-click a connected broker to open its dashboard: totals, charts, a <b>Topology</b> diagram of exchanges, bindings and queues,
+				and tables for connections, channels, consumers, virtual hosts, users, permissions and policies.
+			</p>
+
+			<img src="img/rabbitmq-topology.png" alt="Topology diagram" class="image">
+			<img src="img/rabbitmq-dashboard.png" alt="Broker dashboard" class="image">
+
+			<div class="doublespace" id="rabbit-files"></div>
+
+			<h3>.rabbit request files</h3>
+
+			<p>
+				A <code class="inline">.rabbit</code> file keeps test messages and topology in the project, the same way <code class="inline">.http</code> files keep HTTP requests.
+				It is handy in projects that only contain consumers: publish a test message with one click while developing.
+			</p>
+
+			<ul>
+				<li>Create one with <b>New | RabbitMQ Request File</b>.</li>
+				<li>Run a request with the green icon in the gutter, or all of them with <b>Run all</b> in the banner above the editor.</li>
+				<li>The banner also selects the connection the file runs against; the choice is remembered per file.</li>
+				<li>Results are printed to the <b>RabbitMQ Console</b> tool window.</li>
+				<li>Variables support completion, go to declaration, find usages and rename.</li>
+				<li><b>Copy Definition</b> on a queue or exchange (and <b>Copy All Definitions</b> on a connection) puts ready-to-paste requests on the clipboard.</li>
+			</ul>
+
+			<img src="img/rabbitmq-console.png" alt="Running requests from a .rabbit file" class="image">
+
+			<div class="doublespace" id="syntax"></div>
+
+			<h3>Request syntax</h3>
+
+			<pre><code># Comments start with # or //
+@exchange = orders
+@queue = orders.created
+
+### Declare topology
+DECLARE EXCHANGE {{exchange}} topic durable
+
+###
+DECLARE QUEUE {{queue}} durable
+x-dead-letter-exchange: orders.dlx
+x-message-ttl: 600000
+
+###
+BIND {{queue}} TO {{exchange}} order.created
+
+### Publish a message
+PUBLISH {{exchange}} order.created
+content-type: application/json
+delivery-mode: persistent
+x-tenant: acme
+
+{
+  "id": "{{$uuid}}",
+  "createdAt": "{{$isoTimestamp}}"
+}
+
+### Look at the first 5 messages without removing them
+GET {{queue}} 5 requeue</code></pre>
+
+			<ul>
+				<li><code class="inline">###</code> separates requests; the text after it is the request title.</li>
+				<li><code class="inline">@name = value</code> defines a variable, <code class="inline">{{name}}</code> uses it. A variable may use variables defined above it.</li>
+				<li>Built-in variables: <code class="inline">{{$uuid}}</code>, <code class="inline">{{$timestamp}}</code>, <code class="inline">{{$isoTimestamp}}</code>, <code class="inline">{{$randomInt}}</code>.</li>
+				<li>Lines <code class="inline">key: value</code> below a command are message properties and headers for <code class="inline">PUBLISH</code>, and arguments for <code class="inline">DECLARE</code> and <code class="inline">BIND</code>.</li>
+				<li>A message body starts after a blank line and ends at the next <code class="inline">###</code>.</li>
+				<li>Names containing spaces are written in quotes.</li>
+			</ul>
+
+			<table class="table">
+				<thead>
+				<tr>
+					<th>Command</th>
+					<th>Description</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td><code>PUBLISH &lt;exchange&gt; [routing-key]</code></td>
+					<td>Publishes a message to an exchange. The publish is confirmed by the broker; an unroutable message is reported.</td>
+				</tr>
+				<tr>
+					<td><code>PUBLISH QUEUE &lt;queue&gt;</code></td>
+					<td>Publishes straight to a queue through the default exchange.</td>
+				</tr>
+				<tr>
+					<td><code>DECLARE QUEUE &lt;name&gt; [durable|transient] [auto-delete]</code></td>
+					<td>Declares a queue. Durable is the default.</td>
+				</tr>
+				<tr>
+					<td><code>DECLARE EXCHANGE &lt;name&gt; [direct|topic|fanout|headers] [durable|transient] [auto-delete] [internal]</code></td>
+					<td>Declares an exchange. The default type is <code>direct</code>; plugin types starting with <code>x-</code> are accepted.</td>
+				</tr>
+				<tr>
+					<td><code>BIND &lt;queue&gt; TO &lt;exchange&gt; [routing-key]</code></td>
+					<td>Binds a queue to an exchange. <code>BIND EXCHANGE &lt;destination&gt; TO &lt;source&gt; [routing-key]</code> binds an exchange.</td>
+				</tr>
+				<tr>
+					<td><code>UNBIND ...</code></td>
+					<td>Removes a binding; same arguments as <code>BIND</code>.</td>
+				</tr>
+				<tr>
+					<td><code>GET &lt;queue&gt; [count] [ack|requeue]</code></td>
+					<td>Reads messages. <code>requeue</code> (default) returns them to the queue, <code>ack</code> removes them.</td>
+				</tr>
+				<tr>
+					<td><code>PURGE &lt;queue&gt;</code></td>
+					<td>Removes all ready messages from a queue.</td>
+				</tr>
+				<tr>
+					<td><code>DELETE QUEUE &lt;name&gt;</code>, <code>DELETE EXCHANGE &lt;name&gt;</code></td>
+					<td>Deletes a queue or an exchange.</td>
+				</tr>
+				</tbody>
+			</table>
+
+			<h4>Message properties</h4>
+
+			<p>
+				These keys are sent as AMQP message properties; any other key is sent as a header:
+				<code class="inline">content-type</code>, <code class="inline">content-encoding</code>, <code class="inline">delivery-mode</code>
+				(<code class="inline">persistent</code> or <code class="inline">transient</code>), <code class="inline">priority</code>,
+				<code class="inline">correlation-id</code>, <code class="inline">reply-to</code>, <code class="inline">expiration</code>,
+				<code class="inline">message-id</code>, <code class="inline">timestamp</code>, <code class="inline">type</code>,
+				<code class="inline">user-id</code>, <code class="inline">app-id</code>.
+			</p>
+
+			<p>
+				Header and argument values are typed: <code class="inline">5</code> is a number, <code class="inline">true</code> a boolean,
+				<code class="inline">"5"</code> the text 5.
+			</p>
+
+			<div class="doublespace" id="settings"></div>
+
+			<h3>Settings</h3>
+
+			<p>Settings are in <b>Settings | Tools | RabbitMQ</b>:</p>
+
+			<ul>
+				<li>Detection of RabbitMQ services in <code class="inline">docker-compose.yml</code></li>
+				<li>Automatic refresh and its interval</li>
+				<li>How many minutes of history the charts keep</li>
+				<li>Default number of messages to get</li>
+				<li>Confirmation of destructive actions (purge, delete)</li>
+			</ul>
+
+			<div class="divider" style="width:24%; margin:30px 0;"></div>
+
+			<h2 id="compatibility">Compatibility</h2>
+
+			<p>
+				RabbitMQ Pro is compatible with all major JetBrains IDEs (IntelliJ IDEA, PhpStorm, WebStorm, PyCharm, GoLand, Rider and others)
+				with version <b>2025.1</b> and higher.
+			</p>
+
+			<div class="divider" style="width:24%; margin:30px 0;"></div>
+
+			<h2 id="bugreports">Bug Reports</h2>
+
+			<p>
+				Errors can be reported directly from the IDE with the <b>Report to Author</b> button in the error dialog.
+			</p>
+
+			<div class="divider" style="width:24%; margin:30px 0;"></div>
+
+			<p>© <span id="year">2022</span> Matouš Němec</p>
+			<script>
+				document.getElementById('year').textContent = new Date().getFullYear();
+			</script>
+
+			<div class="doublespace"></div>
+
+		</div>
+
+	</div>
+
+
+</div>
+
+
+</body>
+
+</html>
