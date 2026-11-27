@@ -65,6 +65,8 @@
 
 			<a class="section" href="#connecting">Connecting to a broker</a>
 
+			<a class="section" href="#ssh-tunnel">SSH tunnel</a>
+
 			<div class="divider left"></div>
 
 			<a class="title" href="#features">Features</a>
@@ -80,6 +82,8 @@
 			<a class="section" href="#settings">Settings</a>
 
 			<div class="divider left"></div>
+
+			<a class="section" href="https://plugins.jetbrains.com/plugin/36516-rabbitmq-pro/pricing" target="_blank">Pricing</a>
 
 			<a class="section" href="#compatibility">Compatibility</a>
 
@@ -109,7 +113,7 @@
 			<h3>Useful links</h3>
 
 			<ul>
-				<li>JetBrains <a href="https://plugins.jetbrains.com/search?search=RabbitMQ%20Pro" target="_blank">plugin page</a></li>
+				<li>JetBrains <a href="https://plugins.jetbrains.com/plugin/36516-rabbitmq-pro" target="_blank">plugin page</a></li>
 				<li><a href="eula.html">End-user License Agreement</a></li>
 			</ul>
 
@@ -147,6 +151,37 @@
 				<li>Double-click a connection to connect. Any number of connections can be open at the same time.</li>
 			</ul>
 
+			<div class="doublespace" id="ssh-tunnel"></div>
+
+			<h3>SSH tunnel <small>(since version 1.1.0)</small></h3>
+
+			<p>
+				A broker that listens only on the server, or sits behind a firewall, is reachable with
+				<b>Connect through an SSH tunnel</b> in the connection dialog. It works in every IDE, including the free ones.
+			</p>
+
+			<ul>
+				<li>Both AMQP and the management API go through the tunnel, so nothing has to be forwarded by hand.</li>
+				<li>
+					<b>Host</b> and the ports of the connection are resolved on the SSH server. For a broker running on the SSH server itself
+					enter <code class="inline">localhost</code>.
+				</li>
+				<li>
+					Authentication is a <b>key pair</b> (a chosen file or the default keys in <code class="inline">~/.ssh</code>, with an optional passphrase)
+					or a <b>password</b>. The secret is stored in the IDE Password Safe.
+				</li>
+				<li>Host aliases, users and ports from <code class="inline">~/.ssh/config</code> work the same way as with the <code class="inline">ssh</code> command.</li>
+				<li>Host keys are checked against <code class="inline">~/.ssh/known_hosts</code>. An unknown server is confirmed once and remembered.</li>
+				<li><b>Test Connection</b> checks the tunnel, the management API and AMQP in one step.</li>
+				<li><b>Open Web Admin in Browser</b> opens the web admin through the tunnel while the connection is open.</li>
+				<li>A tunnel that drops is reopened automatically on the next refresh.</li>
+			</ul>
+
+			<p>
+				HTTPS for the management API cannot be combined with a tunnel, because the certificate would be checked against
+				<code class="inline">127.0.0.1</code>. The tunnel itself is encrypted, so plain HTTP inside it is safe.
+			</p>
+
 			<div class="divider" style="width:24%; margin:30px 0;"></div>
 
 			<div class="doublespace" id="features"></div>
@@ -156,6 +191,7 @@
 			<ul>
 				<li>Tool window with any number of broker connections (global or per project)</li>
 				<li>Automatic detection of RabbitMQ services in <code class="inline">docker-compose.yml</code></li>
+				<li>SSH tunnel for brokers that are not reachable directly</li>
 				<li>Queues, exchanges and bindings: browse, create, delete, purge</li>
 				<li>Publish messages, get messages with or without acknowledgement, live consume</li>
 				<li>Live charts of queue depth and message rates, topology diagram</li>
